@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Load Monitor</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>⚡ Page Load Monitor</h1>
+        </header>
+        
+        <div class="content">
+            <div class="loading-section">
+                <div class="metric-card">
+                    <div class="metric-label">Total Load Time</div>
+                    <div class="metric-value" id="loadTime">--</div>
+                    <div class="metric-unit" id="loadTimeUnit">--</div>
+                </div>
+                
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot"></div>
+                    <span class="status-text" id="statusText">No data available</span>
+                </div>
+            </div>
+            
+            <div class="resources-section">
+                <h2>🐌 Slowest Resources</h2>
+                <div class="resources-list" id="resourcesList">
+                    <div class="no-data">Click on a webpage to see load data</div>
+                </div>
+            </div>
+            
+            <div class="additional-metrics" id="additionalMetrics" style="display: none;">
+                <h3>📊 Additional Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="mini-metric">
+                        <span class="mini-label">DOM Content Loaded</span>
+                        <span class="mini-value" id="domContentLoaded">--</span>
+                    </div>
+                    <div class="mini-metric">
+                        <span class="mini-label">First Paint</span>
+                        <span class="mini-value" id="firstPaint">--</span>
+                    </div>
+                    <div class="mini-metric">
+                        <span class="mini-label">First Contentful Paint</span>
+                        <span class="mini-value" id="firstContentfulPaint">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="button-group">
+                <button id="refreshBtn" class="action-btn refresh-btn">🔄 Refresh Data</button>
+                <button id="resetBtn" class="action-btn reset-btn">🗑️ Reset Timers</button>
+            </div>
+            <div class="url-display" id="urlDisplay"></div>
+        </footer>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
